@@ -1,0 +1,39 @@
+
+name: Compilar XtremeTV APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar APK
+        run: |
+          chmod +x XtremeTV_Nuevo_AndroidTV/gradlew
+          XtremeTV_Nuevo_AndroidTV/gradlew -p XtremeTV_Nuevo_AndroidTV assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: XtremeTV-AndroidTV-APK
+          path: XtremeTV_Nuevo_AndroidTV/app/build/outputs/apk/debug/*.apk
